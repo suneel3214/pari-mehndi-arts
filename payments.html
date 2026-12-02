@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Payments | Pari Arts Admin</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/admin.css">
+    <script src="assets/auth-guard.js"></script>
+</head>
+
+<body>
+    <div class="admin-layout">
+        <aside class="app-sidebar" id="sidebar">
+            <div class="sidebar-mobile-head"><a class="app-brand" href="dashboard.html"><span>✿</span><b>PARI
+                        <i>ARTS</i><small>STUDIO MANAGEMENT</small></b></a><button type="button" class="sidebar-close"
+                    id="sidebarClose" aria-label="Close sidebar"><i class="bi bi-x-lg"></i></button></div>
+          
+            <div class="admin-chip">
+                <div class="admin-avatar">AN</div>
+                <div><b>Admin Pari</b><small><i></i> Studio owner</small></div><i
+                    class="bi bi-chevron-down ms-auto"></i>
+            </div>
+            <div class="side-label">MENU</div>
+            <nav class="side-links">
+                <a href="dashboard.html" data-page="dashboard"><i class="bi bi-grid-1x2"></i><span>Dashboard</span></a>
+                <a href="bookings.html" data-page="bookings"><i
+                        class="bi bi-calendar2-heart"></i><span>Bookings</span><em>8</em></a>
+                <a href="slots.html" data-page="slots"><i class="bi bi-calendar-week"></i><span>Available
+                        slots</span></a>
+                <a href="payments.html" data-page="payments"><i class="bi bi-wallet2"></i><span>Payments</span></a>
+                <a href="gallery.html" data-page="gallery"><i class="bi bi-images"></i><span>Gallery</span></a>
+                <div class="side-label sub-label">STUDIO</div>
+                <a href="reviews.html" data-page="reviews"><i class="bi bi-star"></i><span>Reviews</span></a><a
+                    href="contacts.html" data-page="contacts"><i
+                        class="bi bi-chat-square-text"></i><span>Enquiries</span></a>
+                <a href="settings.html" data-page="settings"><i class="bi bi-gear"></i><span>Studio settings</span></a>
+                <a href="index.html" target="_blank"><i class="bi bi-globe2"></i><span>Public website</span><i
+                        class="bi bi-box-arrow-up-right ms-auto"></i></a>
+            </nav>
+        </aside>
+        <div class="main-panel">
+            <header class="app-topbar"><button class="mobile-menu" id="menuToggle"><i class="bi bi-list"></i></button>
+                <div class="top-crumb">PARI ARTS <i class="bi bi-chevron-right"></i> <b>Payments</b></div>
+                <div class="top-tools"><button class="top-icon" id="alertBtn"><i
+                            class="bi bi-bell"></i><em></em></button><span class="top-date" id="topDate"></span>
+                    <div class="admin-avatar">AN</div>
+                </div>
+            </header>
+            <main class="page-content">
+                <div class="page-heading">
+                    <div><span class="eyebrow">STUDIO FINANCES</span>
+                        <h1>Payments & history</h1>
+                        <p>Keep track of every advance, partial and final payment.</p>
+                    </div><button class="gold-button" data-bs-toggle="modal" data-bs-target="#paymentModal"><i
+                            class="bi bi-plus-lg"></i> Add payment</button>
+                </div>
+                <div class="metric-grid three">
+                    <article class="metric-card">
+                        <div><small>Total collected</small><i class="bi bi-cash-stack"></i></div>
+                        <strong>₹1,06,000</strong><span class="metric-foot positive">This month</span>
+                    </article>
+                    <article class="metric-card">
+                        <div><small>Pending balance</small><i class="bi bi-hourglass-split"></i></div>
+                        <strong>₹18,500</strong><span class="metric-foot warn">7 clients</span>
+                    </article>
+                    <article class="metric-card">
+                        <div><small>Advance received</small><i class="bi bi-shield-check"></i></div>
+                        <strong>₹32,000</strong><span class="metric-foot positive">Booking advances</span>
+                    </article>
+                </div>
+                <div class="dark-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Payment history</h3>
+                            <p>Transactions recorded by your studio</p>
+                        </div>
+                    </div>
+                    <div class="search-dark history-search"><i class="bi bi-search"></i><input id="paymentSearch"
+                            placeholder="Search client or payment ID"></div>
+                    <div class="payment-cards" id="paymentCards"></div>
+                </div>
+                <div class="modal fade" id="paymentModal" tabindex="-1">
+                    <div class="modal-dialog modal-dialog-centered">
+                        <div class="modal-content dark-modal">
+                            <div class="modal-header">
+                                <div><span class="eyebrow">RECORD TRANSACTION</span>
+                                    <h5>Add a payment</h5>
+                                </div><button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                            </div>
+                            <form id="paymentForm">
+                                <div class="modal-body"><label>Booking / client</label><select class="form-select mb-3"
+                                        name="client" id="paymentClient"></select>
+                                    <div class="row g-3">
+                                        <div class="col-sm-6"><label>Amount (₹)</label><input class="form-control"
+                                                required type="number" min="1" name="amount"></div>
+                                        <div class="col-sm-6"><label>Payment type</label><select class="form-select"
+                                                name="type">
+                                                <option>Advance</option>
+                                                <option>Partial</option>
+                                                <option>Full</option>
+                                            </select></div>
+                                        <div class="col-sm-6"><label>Payment method</label><select class="form-select"
+                                                name="method">
+                                                <option>UPI</option>
+                                                <option>Cash</option>
+                                                <option>Bank transfer</option>
+                                                <option>Card</option>
+                                            </select></div>
+                                        <div class="col-sm-6"><label>Payment date</label><input class="form-control"
+                                                type="date" name="date" required></div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer"><button type="button" class="dark-outline"
+                                        data-bs-dismiss="modal">Cancel</button><button class="gold-button">Save
+                                        payment</button></div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </main>
+            <nav class="mobile-bottom-nav"><a href="dashboard.html" data-page="dashboard"><i
+                        class="bi bi-grid-1x2"></i><span>Home</span></a><a href="bookings.html" data-page="bookings"><i
+                        class="bi bi-calendar2-heart"></i><span>Bookings</span></a><a href="slots.html"
+                    data-page="slots"><i class="bi bi-calendar-week"></i><span>Slots</span></a><a href="payments.html"
+                    data-page="payments"><i class="bi bi-wallet2"></i><span>Payments</span></a><a href="settings.html"
+                    data-page="settings"><i class="bi bi-gear"></i><span>Settings</span></a></nav>
+        </div>
+    </div>
+    <div class="mobile-scrim" id="scrim"></div>
+    <div class="toast-box" id="toastBox"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/admin.js"></script>
+    <script src="assets/filters.js"></script>
+</body>
+
+</html>

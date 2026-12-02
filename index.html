@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pari Arts | Mehndi Studio</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/site.css">
+    <style>
+        /* PARI ARTS mobile drawer brand header */
+        .site-drawer-header {
+            display: none;
+        }
+
+        @media (max-width:767px) {
+            body.site-body .site-links {
+                padding: 0 24px 30px !important;
+            }
+
+            body.site-body .site-drawer-header {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 12px;
+                width: 100%;
+                min-height: 78px;
+                margin: 0 0 15px;
+                padding: 12px 0 15px;
+                border-bottom: 1px solid rgba(176, 139, 78, .28);
+            }
+
+            body.site-body .site-drawer-brand {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                color: #30271d;
+                text-decoration: none;
+                min-width: 0;
+            }
+
+            body.site-body .site-drawer-brand .logo-flower {
+                display: grid;
+                place-items: center;
+                width: 42px;
+                height: 42px;
+                flex: 0 0 42px;
+                border-radius: 13px;
+                background: linear-gradient(145deg, #f5e5c7, #d2ad6e);
+                color: #765326;
+                font-size: 26px;
+                box-shadow: 0 5px 14px rgba(123, 87, 38, .16);
+            }
+
+            body.site-body .site-drawer-brand .brand-name {
+                display: block;
+                color: #2b241d;
+                font-family: 'Playfair Display', serif;
+                font-size: 19px;
+                font-weight: 700;
+                letter-spacing: 1.4px;
+                line-height: 1.15;
+            }
+
+            body.site-body .site-drawer-brand .brand-name i {
+                color: #a77b3e;
+                font-style: normal;
+            }
+
+            body.site-body .site-drawer-brand .brand-name small {
+                display: block;
+                margin-top: 4px;
+                color: #9a866c;
+                font: 700 8px 'DM Sans', sans-serif;
+                letter-spacing: 2px;
+            }
+
+            body.site-body .site-drawer-close {
+                display: none;
+                place-items: center;
+                width: 36px;
+                height: 36px;
+                flex: 0 0 36px;
+                border: 1px solid rgba(176, 139, 78, .35);
+                border-radius: 50%;
+                background: #fffaf2;
+                color: #8c6838;
+                font-size: 15px;
+            }
+
+            body.site-body.light-theme .site-links {
+                background: #fffdf9 !important;
+            }
+
+            body.site-body .site-links>a:not(.gold-btn) {
+                flex: 0 0 auto;
+            }
+        }
+    </style>
+</head>
+
+<body class="site-body">
+    <nav class="site-nav"><a class="site-logo" href="#home"><span class="logo-flower">✿</span> PARI
+            <i>ARTS</i></a><button class="site-menu" id="siteMenu"><i class="bi bi-list"></i></button>
+        <div class="site-links" id="siteLinks">
+            <div class="site-drawer-header">
+                <a class="site-drawer-brand" href="#home"><span class="logo-flower">✿</span><span
+                        class="brand-name">PARI <i>ARTS</i><small>MEHNDI STUDIO</small></span></a>
+                <button type="button" class="site-drawer-close" id="siteMenuClose" aria-label="Close navigation"><i
+                        class="bi bi-x-lg"></i></button>
+            </div><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a
+                href="#gallery">Gallery</a><a href="#testimonials">Reviews</a><a href="#leave-review">Write a
+                review</a><a href="#contact">Contact</a><a class="gold-btn" href="#contact">Book your date <i
+                    class="bi bi-arrow-up-right"></i></a>
+        </div>
+    </nav>
+    <header class="site-hero" id="home">
+        <div class="hero-copy"><span class="eyebrow">THE ART OF TIMELESS BEAUTY</span>
+            <h1>Every hand tells<br>a <em>beautiful story.</em></h1>
+            <p>Elegant mehndi artistry for weddings, celebrations and the moments you’ll remember forever.</p><a
+                class="gold-btn large" href="#contact">Reserve your appointment <i class="bi bi-arrow-up-right"></i></a>
+            <div class="hero-meta"><span><i class="bi bi-stars"></i> Bespoke designs</span><span><i
+                        class="bi bi-flower1"></i> Natural henna</span></div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-frame"><img
+                    src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=1100&q=85"
+                    alt="Wedding celebration"></div>
+            <div class="hero-stamp">ARTISTRY<br><b>WITH LOVE</b><span>✿</span></div>
+        </div>
+    </header>
+    <section class="site-about" id="about"><span class="eyebrow">OUR PHILOSOPHY</span>
+        <h2>Tradition, crafted<br>with <em>your story.</em></h2>
+        <p>At Pari Arts, we believe mehndi is more than an adornment. It is a celebration of identity, love and
+            heritage. Each design is thoughtfully created to make your special day feel uniquely yours.</p>
+        <div class="about-stats">
+            <div><b>500+</b><small>Happy clients</small></div>
+            <div><b>5 years</b><small>Of artistry</small></div>
+            <div><b>100%</b><small>Natural henna</small></div>
+        </div>
+    </section>
+    <section class="site-services" id="services">
+        <div class="section-head">
+            <div><span class="eyebrow">WHAT WE CREATE</span>
+                <h2>Our <em>services</em></h2>
+            </div>
+            <p>Art made personal, for every occasion.</p>
+        </div>
+        <div class="service-grid">
+            <article><span>01</span><i class="bi bi-flower2"></i>
+                <h3>Bridal Mehndi</h3>
+                <p>Intricate, bespoke designs for your once-in-a-lifetime celebration.</p>
+            </article>
+            <article><span>02</span><i class="bi bi-stars"></i>
+                <h3>Engagement</h3>
+                <p>Graceful designs to complement your beautiful beginning.</p>
+            </article>
+            <article><span>03</span><i class="bi bi-heart"></i>
+                <h3>Festive & Party</h3>
+                <p>Beautiful patterns for gatherings, festivals and special moments.</p>
+            </article>
+        </div>
+    </section>
+    <section class="site-gallery" id="gallery">
+        <div class="section-head">
+            <div><span class="eyebrow">A FEW FAVOURITES</span>
+                <h2>Made to be <em>remembered.</em></h2>
+            </div>
+        </div>
+        <div class="site-gallery-grid"><img
+                src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=700&q=85"
+                alt="Mehndi celebration"><img
+                src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=85"
+                alt="Wedding detail"><img
+                src="https://images.unsplash.com/photo-1594736797933-d0c5c6d4c7d5?auto=format&fit=crop&w=700&q=85"
+                alt="Celebration"></div>
+    </section>
+    <section class="site-testimonials" id="testimonials">
+        <div class="section-head">
+            <div><span class="eyebrow">KIND WORDS, BEAUTIFUL MEMORIES</span>
+                <h2>Love notes from <em>our clients.</em></h2>
+            </div>
+            <p>Real moments, happy hearts and designs made with care.</p>
+        </div>
+        <div class="testimonial-grid" id="publicTestimonials"></div>
+    </section>
+    <section class="review-submit" id="leave-review">
+        <div class="section-head">
+            <div><span class="eyebrow">SHARE YOUR EXPERIENCE</span>
+                <h2>Leave us a <em>review.</em></h2>
+            </div>
+            <p>Your review will appear after studio approval.</p>
+        </div>
+        <form class="review-submit-card" id="publicReviewForm">
+            <div class="row g-3">
+                <div class="col-sm-6"><label>Your name</label><input name="name" required maxlength="60"
+                        placeholder="Full name"></div>
+                <div class="col-sm-6"><label>Service</label><select name="service">
+                        <option>Bridal Mehndi</option>
+                        <option>Engagement</option>
+                        <option>Festive / Party</option>
+                        <option>Arabic Design</option>
+                    </select></div>
+                <div class="col-sm-6"><label>Your rating</label><select name="rating" required>
+                        <option value="5">★★★★★ - Excellent (5)</option>
+                        <option value="4">★★★★☆ - Very good (4)</option>
+                        <option value="3">★★★☆☆ - Good (3)</option>
+                        <option value="2">★★☆☆☆ - Fair (2)</option>
+                        <option value="1">★☆☆☆☆ - Poor (1)</option>
+                    </select></div>
+                <div class="col-12"><label>Your review</label><textarea name="message" rows="4" required minlength="10"
+                        maxlength="500" placeholder="Tell us about your experience..."></textarea></div>
+                <div class="col-12"><button class="gold-btn" type="submit">Submit review <i
+                            class="bi bi-arrow-up-right"></i></button>
+                    <div class="review-thanks" id="reviewThanks">Thank you! Your review is submitted and waiting for
+                        approval.</div>
+                </div>
+            </div>
+        </form>
+    </section>
+    <section class="site-contact" id="contact">
+        <div class="contact-copy"><span class="eyebrow">YOUR DATE, YOUR DESIGN</span>
+            <h2>Let’s make it<br><em>unforgettable.</em></h2>
+            <p>Share your event details and we’ll get in touch to discuss your design and confirm availability.</p>
+            <div><i class="bi bi-telephone"></i> +91 98765 43210</div>
+            <div><i class="bi bi-geo-alt"></i> Ashoknagar, Madhya Pradesh</div>
+            <div><i class="bi bi-instagram"></i> @pariarts</div>
+        </div>
+        <form class="enquiry-form" id="enquiryForm">
+            <h3>Booking enquiry</h3>
+            <div class="row g-3">
+                <div class="col-sm-6"><label>Your name</label><input class="form-control" required
+                        placeholder="Full name"></div>
+                <div class="col-sm-6"><label>Phone number</label><input class="form-control" required type="tel"
+                        placeholder="+91"></div>
+                <div class="col-sm-6"><label>Event date</label><input class="form-control" required type="date"></div>
+                <div class="col-sm-6"><label>Service</label><select class="form-select">
+                        <option>Bridal Mehndi</option>
+                        <option>Engagement</option>
+                        <option>Festive / Party</option>
+                        <option>Arabic Design</option>
+                    </select></div>
+                <div class="col-12"><label>Message</label><textarea class="form-control" rows="3"
+                        placeholder="Tell us about your occasion"></textarea></div>
+                <div class="col-12"><button class="gold-btn w-100">Send enquiry <i
+                            class="bi bi-arrow-up-right"></i></button></div>
+            </div>
+        </form>
+    </section>
+    <footer class="site-footer">
+        <a class="site-logo" href="#home"><span class="logo-flower">✿</span> PARI <i>ARTS</i></a>
+        <span>Crafted with care. © 2026 Pari Arts Studio.</span>
+        <div class="footer-socials" aria-label="Social media links">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><i
+                    class="bi bi-instagram"></i></a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><i
+                    class="bi bi-facebook"></i></a>
+            <a href="https://wa.me/919876543210" target="_blank" rel="noopener" aria-label="WhatsApp"><i
+                    class="bi bi-whatsapp"></i></a>
+        </div>
+    </footer>
+    <div class="site-toast" id="siteToast">Thank you! Your enquiry has been received.</div>
+    <script src="assets/site.js"></script>
+    <script src="assets/reviews.js"></script>
+    <script>
+        document.getElementById('siteMenuClose')?.addEventListener('click', function () {
+            document.getElementById('siteLinks')?.classList.remove('show');
+            document.querySelector('.site-nav')?.classList.remove('drawer-open');
+            document.querySelector('.site-drawer-overlay')?.classList.remove('show');
+            document.getElementById('siteMenu')?.setAttribute('aria-expanded', 'false');
+            document.body.classList.remove('site-drawer-active');
+        });
+    </script>
+</body>
+
+</html>

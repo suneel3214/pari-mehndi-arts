@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard | Pari Arts Admin</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/admin.css">
+    <script src="assets/auth-guard.js"></script>
+</head>
+
+<body>
+    <div class="admin-layout">
+        <aside class="app-sidebar" id="sidebar">
+            <div class="sidebar-mobile-head"><a class="app-brand" href="dashboard.html"><span>✿</span><b>PARI
+                        <i>ARTS</i><small>STUDIO MANAGEMENT</small></b></a><button type="button" class="sidebar-close"
+                    id="sidebarClose" aria-label="Close sidebar"><i class="bi bi-x-lg"></i></button></div>
+            
+            <div class="admin-chip">
+                <div class="admin-avatar">AN</div>
+                <div><b>Admin Pari</b><small><i></i> Studio owner</small></div><i
+                    class="bi bi-chevron-down ms-auto"></i>
+            </div>
+            <div class="side-label">MENU</div>
+            <nav class="side-links">
+                <a href="dashboard.html" data-page="dashboard"><i class="bi bi-grid-1x2"></i><span>Dashboard</span></a>
+                <a href="bookings.html" data-page="bookings"><i
+                        class="bi bi-calendar2-heart"></i><span>Bookings</span><em>8</em></a>
+                <a href="slots.html" data-page="slots"><i class="bi bi-calendar-week"></i><span>Available
+                        slots</span></a>
+                <a href="payments.html" data-page="payments"><i class="bi bi-wallet2"></i><span>Payments</span></a>
+                <a href="gallery.html" data-page="gallery"><i class="bi bi-images"></i><span>Gallery</span></a>
+                <div class="side-label sub-label">STUDIO</div>
+                <a href="reviews.html" data-page="reviews"><i class="bi bi-star"></i><span>Reviews</span></a><a
+                    href="contacts.html" data-page="contacts"><i
+                        class="bi bi-chat-square-text"></i><span>Enquiries</span></a>
+                <a href="settings.html" data-page="settings"><i class="bi bi-gear"></i><span>Studio settings</span></a>
+                <a href="index.html" target="_blank"><i class="bi bi-globe2"></i><span>Public website</span><i
+                        class="bi bi-box-arrow-up-right ms-auto"></i></a>
+            </nav>
+        </aside>
+        <div class="main-panel">
+            <header class="app-topbar"><button class="mobile-menu" id="menuToggle"><i class="bi bi-list"></i></button>
+                <div class="top-crumb">PARI ARTS <i class="bi bi-chevron-right"></i> <b>Dashboard</b></div>
+                <div class="top-tools"><button class="top-icon" id="alertBtn"><i
+                            class="bi bi-bell"></i><em></em></button><span class="top-date" id="topDate"></span>
+                    <div class="admin-avatar">AN</div>
+                </div>
+            </header>
+            <main class="page-content">
+                <div class="welcome-line">
+                    <div><span class="eyebrow">TUESDAY • 02 DECEMBER 2026</span>
+                        <h1>Welcome back, Noor <em>✦</em></h1>
+                        <p>Your studio is blooming. Here’s today at a glance.</p>
+                    </div><a class="gold-button" href="bookings.html"><i class="bi bi-plus-lg"></i> New booking</a>
+                </div>
+                <div class="today-alert">
+                    <div class="alert-icon"><i class="bi bi-bell-fill"></i></div>
+                    <div><b>Today’s mehndi appointments</b><small>You have <strong>3 appointments</strong> today. One
+                            client has a pending balance.</small></div><a href="bookings.html">View schedule <i
+                            class="bi bi-arrow-right"></i></a>
+                </div>
+                <div class="section-title">
+                    <div>
+                        <h2>Studio overview</h2>
+                        <p>Your business performance, beautifully organised.</p>
+                    </div><span class="date-filter"><i class="bi bi-calendar3"></i> This month</span>
+                </div>
+                <div class="metric-grid">
+                    <article class="metric-card">
+                        <div><small>Total bookings</small><i class="bi bi-calendar2-heart"></i></div>
+                        <strong>48</strong><span class="metric-foot positive">↗ 12.8% <small>vs last
+                                month</small></span>
+                    </article>
+                    <article class="metric-card">
+                        <div><small>Total revenue</small><i class="bi bi-currency-rupee"></i></div>
+                        <strong>₹1,24,500</strong><span class="metric-foot positive">↗ 8.4% <small>this
+                                month</small></span>
+                    </article>
+                    <article class="metric-card">
+                        <div><small>Pending amount</small><i class="bi bi-hourglass-split"></i></div>
+                        <strong>₹18,500</strong><span class="metric-foot warn">7 payments awaiting</span>
+                    </article>
+                    <article class="metric-card">
+                        <div><small>Available slots</small><i class="bi bi-clock-history"></i></div><strong>12 <small
+                                class="muted">/ 20</small></strong><span class="metric-foot positive">60% available this
+                            week</span>
+                    </article>
+                </div>
+                <div class="chart-grid">
+                    <section class="chart-panel">
+                        <div class="card-heading">
+                            <div>
+                                <h3>Booking status</h3>
+                                <p>Booking distribution</p>
+                            </div>
+                        </div><canvas id="bookingPieChart"></canvas>
+                    </section>
+                    <section class="chart-panel">
+                        <div class="card-heading">
+                            <div>
+                                <h3>Monthly revenue</h3>
+                                <p>Revenue trend across the year</p>
+                            </div>
+                        </div><canvas id="revenueLineChart"></canvas>
+                    </section>
+                </div>
+                <div class="dash-columns">
+                    <section class="dark-card">
+                        <div class="card-heading">
+                            <div>
+                                <h3>Today’s schedule</h3>
+                                <p>02 December 2026</p>
+                            </div><a href="bookings.html">See all</a>
+                        </div>
+                        <div class="schedule-list">
+                            <div class="schedule-item"><time>10:00<small>AM</small></time><i class="time-dot"></i>
+                                <div><b>Priya Sharma</b><small>Bridal • Full hands & feet</small></div>
+                                <strong>₹8,000<small class="paid-label">PAID</small></strong>
+                            </div>
+                            <div class="schedule-item"><time>01:30<small>PM</small></time><i class="time-dot"></i>
+                                <div><b>Meera Patel</b><small>Engagement • Arabic design</small></div>
+                                <strong>₹4,500<small class="due-label">₹1,500 DUE</small></strong>
+                            </div>
+                            <div class="schedule-item"><time>04:00<small>PM</small></time><i class="time-dot"></i>
+                                <div><b>Ananya Verma</b><small>Party • Both hands</small></div><strong>₹2,000<small
+                                        class="paid-label">PAID</small></strong>
+                            </div>
+                        </div>
+                    </section>
+                    <section class="dark-card">
+                        <div class="card-heading">
+                            <div>
+                                <h3>Quick actions</h3>
+                                <p>Shortcuts to your daily work</p>
+                            </div>
+                        </div>
+                        <div class="quick-grid"><a href="bookings.html"><i class="bi bi-calendar-plus"></i><b>New
+                                    booking</b><small>Add an appointment</small></a><a href="payments.html"><i
+                                    class="bi bi-wallet2"></i><b>Add payment</b><small>Record a
+                                    transaction</small></a><a href="slots.html"><i
+                                    class="bi bi-calendar-week"></i><b>Manage slots</b><small>Update
+                                    availability</small></a><a href="gallery.html"><i
+                                    class="bi bi-images"></i><b>Gallery</b><small>Showcase your work</small></a></div>
+                    </section>
+                </div>
+                <section class="dark-card">
+                    <div class="card-heading">
+                        <div>
+                            <h3>Recent bookings</h3>
+                            <p>Your latest client appointments</p>
+                        </div><a href="bookings.html">All bookings <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                    <div class="booking-cards compact">
+                        <article class="booking-card">
+                            <div class="client-avatar">PS</div>
+                            <div class="booking-main"><b>Priya Sharma</b><small>Bridal Mehndi • 02 Dec, 10:00
+                                    AM</small><span class="pill paid">Paid in full</span></div><strong>₹8,000</strong>
+                        </article>
+                        <article class="booking-card">
+                            <div class="client-avatar">MP</div>
+                            <div class="booking-main"><b>Meera Patel</b><small>Arabic Design • 02 Dec, 01:30
+                                    PM</small><span class="pill pending">₹1,500 pending</span></div>
+                            <strong>₹4,500</strong>
+                        </article>
+                        <article class="booking-card">
+                            <div class="client-avatar">AV</div>
+                            <div class="booking-main"><b>Ananya Verma</b><small>Party / Festive • 02 Dec, 04:00
+                                    PM</small><span class="pill paid">Paid in full</span></div><strong>₹2,000</strong>
+                        </article>
+                    </div>
+                </section>
+            </main>
+            <nav class="mobile-bottom-nav"><a href="dashboard.html" data-page="dashboard"><i
+                        class="bi bi-grid-1x2"></i><span>Home</span></a><a href="bookings.html" data-page="bookings"><i
+                        class="bi bi-calendar2-heart"></i><span>Bookings</span></a><a href="slots.html"
+                    data-page="slots"><i class="bi bi-calendar-week"></i><span>Slots</span></a><a href="payments.html"
+                    data-page="payments"><i class="bi bi-wallet2"></i><span>Payments</span></a><a href="settings.html"
+                    data-page="settings"><i class="bi bi-gear"></i><span>Settings</span></a></nav>
+        </div>
+    </div>
+    <div class="mobile-scrim" id="scrim"></div>
+    <div class="toast-box" id="toastBox"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/admin.js"></script>
+    <script src="assets/dashboard-charts.js"></script>
+</body>
+
+</html>
